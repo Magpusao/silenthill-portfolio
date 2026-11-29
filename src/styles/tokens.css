@@ -1,0 +1,49 @@
+:root {
+  /* Palette (Silent Hill f-inspired: deep Showa obsidian, cold fog ash, spider-lily crimson) */
+  --color-bg-void: #0a0809;
+  --color-screen-bg: #0e0b0c;
+  --color-screen-surface: rgba(13, 10, 11, 0.82);
+  --color-text-primary: #b2a8a9;
+  --color-text-bright: #e0d6d6;
+  --color-text-muted: #766a6c;
+  --color-accent-crimson: #8c262e;
+  --color-accent-sakura: #c26a6f;
+  --color-border-subtle: rgba(178, 168, 169, 0.16);
+  --color-border-strong: rgba(194, 106, 111, 0.44);
+
+  /* Typography */
+  --font-display: 'Pixelify Sans', monospace;
+  --font-size-hero: 102px;
+  --font-size-play: 38px;
+  --font-size-nav: 28px;
+  --font-size-heading: 36px;
+  --font-size-body: 20px;
+  --font-size-sm: 16px;
+
+  /* Design canvas reference (Figma Desktop - 1 & Desktop - 2) */
+  --stage-width: 1440px;
+  --stage-height: 1024px;
+
+  /* Motion (pure GPU-composited continuous portal push-in) */
+  --duration-camera: 1150ms;
+  --duration-reveal: 520ms;
+  --duration-fast: 180ms;
+  --ease-camera: cubic-bezier(0.65, 0.02, 0.22, 1);
+  --ease-camera-out: cubic-bezier(0.78, 0, 0.35, 0.98);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Exact homothety center aligning bg-desk and zoomed bg-laptop screens (1440x1024 stage) */
+  --laptop-origin-x: 571.0px;
+  --laptop-origin-y: 901.2px;
+
+  /* Layering */
+  --z-desk: 10;
+  --z-laptop: 20;
+  --z-controls: 30;
+}
+
+@media (max-width: 860px) {
+  :root {
+    --duration-camera: 820ms;
+  }
+}

@@ -1,0 +1,368 @@
+.previewArena {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(
+    circle at 50% 54%,
+    var(--sticker-glow, rgba(140, 38, 46, 0.18)),
+    rgba(9, 7, 8, 0.98) 74%
+  );
+  overflow: hidden;
+}
+
+.dotGrid {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(191, 191, 191, 0.12) 1px, transparent 1px);
+  background-size: 18px 18px;
+  pointer-events: none;
+}
+
+.previewBadge {
+  position: absolute;
+  left: 10px;
+  top: 10px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 8px;
+  border-radius: 3px;
+  border: 1px solid var(--color-border-subtle);
+  background: rgba(20, 17, 18, 0.84);
+  color: var(--color-text-primary);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  pointer-events: none;
+}
+
+.statusDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--sticker-accent, var(--color-accent-sakura));
+  box-shadow: 0 0 8px var(--sticker-accent, rgba(217, 167, 167, 0.8));
+}
+
+.previewPack {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 16px;
+}
+
+.previewStickerSingle {
+  width: 164px;
+  height: 164px;
+  object-fit: contain;
+  user-select: none;
+  animation: stickerFloat 3.4s ease-in-out infinite;
+}
+
+.previewStickerPair {
+  width: 136px;
+  height: 136px;
+  object-fit: contain;
+  user-select: none;
+  transition: transform 280ms var(--ease-out-expo);
+}
+
+.previewStickerLeft {
+  transform: rotate(-5deg);
+  animation: stickerFloatLeft 3.4s ease-in-out infinite;
+}
+
+.previewStickerRight {
+  transform: rotate(5deg);
+  animation: stickerFloatRight 3.4s ease-in-out infinite;
+  animation-delay: 0.6s;
+}
+
+/* Authentic crisp white vinyl die-cut border */
+.dieCut {
+  filter:
+    drop-shadow(2px 0 0 #f7f4f2)
+    drop-shadow(-2px 0 0 #f7f4f2)
+    drop-shadow(0 2px 0 #f7f4f2)
+    drop-shadow(0 -2px 0 #f7f4f2)
+    drop-shadow(1.5px 1.5px 0 #f7f4f2)
+    drop-shadow(-1.5px -1.5px 0 #f7f4f2)
+    drop-shadow(1.5px -1.5px 0 #f7f4f2)
+    drop-shadow(-1.5px 1.5px 0 #f7f4f2)
+    drop-shadow(0 10px 14px rgba(0, 0, 0, 0.55));
+}
+
+.rawArt {
+  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.52));
+}
+
+/* Interactive Lightbox Mode */
+.interactiveRoot {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px 18px 18px;
+  background: #0c090a;
+}
+
+.interactiveArena {
+  position: relative;
+  width: 100%;
+  height: 300px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: 4px;
+  background: radial-gradient(
+    circle at 50% 52%,
+    var(--sticker-glow, rgba(140, 38, 46, 0.18)),
+    rgba(8, 6, 7, 0.98) 76%
+  );
+  overflow: hidden;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.arenaHud {
+  position: absolute;
+  top: 10px;
+  left: 12px;
+  right: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.hudPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 3px;
+  border: 1px solid var(--color-border-subtle);
+  background: rgba(20, 17, 18, 0.86);
+  color: var(--color-text-bright);
+  font-size: 13px;
+  letter-spacing: 0.06em;
+}
+
+.hudHint {
+  padding: 4px 10px;
+  border-radius: 3px;
+  border: 1px solid var(--color-border-subtle);
+  background: rgba(20, 17, 18, 0.78);
+  color: var(--color-text-muted);
+  font-size: 13px;
+}
+
+.interactiveStickerWrap {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.interactiveSticker {
+  width: 230px;
+  height: 230px;
+  object-fit: contain;
+  user-select: none;
+  transition: transform 260ms var(--ease-out-expo);
+}
+
+.interactiveArena:hover .interactiveSticker {
+  transform: scale(1.04) rotate(-2deg);
+}
+
+.popBounce .interactiveSticker {
+  animation: stickerPop 420ms cubic-bezier(0.22, 0.85, 0.36, 1) forwards;
+}
+
+.controlBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.captionText {
+  font-size: 14px;
+  color: var(--color-text-muted);
+}
+
+.toggleBtn {
+  padding: 6px 12px;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: 4px;
+  background: rgba(191, 191, 191, 0.05);
+  color: var(--color-text-primary);
+  font-size: 13px;
+  transition:
+    border-color var(--duration-fast) ease,
+    background-color var(--duration-fast) ease,
+    color var(--duration-fast) ease;
+}
+
+.toggleBtn:hover {
+  border-color: var(--color-border-strong);
+  color: var(--color-text-bright);
+}
+
+.toggleBtnActive {
+  border-color: var(--color-accent-sakura);
+  background: rgba(217, 167, 167, 0.14);
+  color: var(--color-text-bright);
+}
+
+.packStrip {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px solid var(--color-border-subtle);
+}
+
+.packCell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: 4px;
+  background: rgba(14, 12, 13, 0.85);
+  color: var(--color-text-muted);
+  font-size: 13px;
+  transition:
+    border-color var(--duration-fast) ease,
+    background-color var(--duration-fast) ease,
+    color var(--duration-fast) ease;
+}
+
+.packCell:hover {
+  border-color: var(--color-border-strong);
+  color: var(--color-text-primary);
+}
+
+.packCellActive {
+  border-color: var(--color-accent-sakura);
+  background: rgba(217, 167, 167, 0.14);
+  color: var(--color-text-bright);
+}
+
+.packThumb {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  user-select: none;
+}
+
+@keyframes stickerFloat {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-1.5deg);
+  }
+  50% {
+    transform: translateY(-5px) rotate(1.5deg);
+  }
+}
+
+@keyframes stickerFloatLeft {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-5deg);
+  }
+  50% {
+    transform: translateY(-5px) rotate(-3deg);
+  }
+}
+
+@keyframes stickerFloatRight {
+  0%,
+  100% {
+    transform: translateY(0) rotate(5deg);
+  }
+  50% {
+    transform: translateY(-5px) rotate(3deg);
+  }
+}
+
+@keyframes stickerPop {
+  0% {
+    transform: scale(1) rotate(0deg);
+  }
+  30% {
+    transform: scale(1.12) rotate(-4deg);
+  }
+  65% {
+    transform: scale(0.96) rotate(2deg);
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@media (max-width: 860px) {
+  .previewPack {
+    gap: 10px;
+    padding: 12px;
+  }
+
+  .previewStickerPair {
+    width: 112px;
+    height: 112px;
+  }
+
+  .interactiveRoot {
+    padding: 12px;
+  }
+
+  .interactiveArena {
+    height: 230px;
+  }
+
+  .interactiveSticker {
+    width: 185px;
+    height: 185px;
+  }
+
+  .arenaHud {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .hudHint {
+    font-size: 11px;
+  }
+
+  .toggleBtn {
+    min-height: 38px;
+    padding: 8px 12px;
+  }
+}
+
+@media (max-width: 520px) {
+  .packCell {
+    flex-direction: column;
+    gap: 6px;
+    text-align: center;
+    font-size: 12px;
+  }
+
+  .packThumb {
+    width: 40px;
+    height: 40px;
+  }
+}

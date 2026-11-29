@@ -1,0 +1,182 @@
+/* Contra Labs-inspired continuous exponential portal push-in & rack focus:
+ * Both DeskScene and LaptopScene share the exact homothety origin (566.8px, 904.7px)
+ * and lockstep exponential scale z(t) = 4.18^ease(t) (with laptop = z(t) / 4.18).
+ * Mid-flight optical depth-of-field blur racks focus smoothly from the wide desk
+ * onto the close-up laptop screen.
+ */
+
+@keyframes deskPushIn {
+  0%   { transform: scale(1.0000); filter: blur(0.00px) brightness(1.000); }
+  5%   { transform: scale(1.0103); filter: blur(0.00px) brightness(1.000); }
+  10%  { transform: scale(1.0325); filter: blur(0.00px) brightness(1.000); }
+  15%  { transform: scale(1.0719); filter: blur(0.00px) brightness(1.000); }
+  20%  { transform: scale(1.1379); filter: blur(0.00px) brightness(1.000); }
+  25%  { transform: scale(1.2494); filter: blur(0.00px) brightness(1.000); }
+  30%  { transform: scale(1.4432); filter: blur(0.09px) brightness(1.000); }
+  35%  { transform: scale(1.7689); filter: blur(0.33px) brightness(0.997); }
+  40%  { transform: scale(2.1997); filter: blur(0.68px) brightness(0.988); }
+  45%  { transform: scale(2.6196); filter: blur(1.12px) brightness(0.974); }
+  50%  { transform: scale(2.9751); filter: blur(1.60px) brightness(0.958); }
+  55%  { transform: scale(3.2654); filter: blur(2.09px) brightness(0.940); }
+  60%  { transform: scale(3.5001); filter: blur(2.56px) brightness(0.920); }
+  65%  { transform: scale(3.6886); filter: blur(2.97px) brightness(0.902); }
+  70%  { transform: scale(3.8382); filter: blur(3.28px) brightness(0.886); }
+  75%  { transform: scale(3.9547); filter: blur(3.47px) brightness(0.872); }
+  80%  { transform: scale(4.0429); filter: blur(3.50px) brightness(0.863); }
+  85%  { transform: scale(4.1065); filter: blur(3.50px) brightness(0.860); }
+  90%  { transform: scale(4.1488); filter: blur(3.50px) brightness(0.860); }
+  95%  { transform: scale(4.1726); filter: blur(3.50px) brightness(0.860); }
+  100% { transform: scale(4.1800); filter: blur(3.50px) brightness(0.860); }
+}
+
+@keyframes deskPullOut {
+  0%   { transform: scale(4.1800); filter: blur(3.50px) brightness(0.860); }
+  5%   { transform: scale(4.1726); filter: blur(3.50px) brightness(0.860); }
+  10%  { transform: scale(4.1488); filter: blur(3.50px) brightness(0.860); }
+  15%  { transform: scale(4.1065); filter: blur(3.50px) brightness(0.860); }
+  20%  { transform: scale(4.0429); filter: blur(3.50px) brightness(0.863); }
+  25%  { transform: scale(3.9547); filter: blur(3.47px) brightness(0.872); }
+  30%  { transform: scale(3.8382); filter: blur(3.28px) brightness(0.886); }
+  35%  { transform: scale(3.6886); filter: blur(2.97px) brightness(0.902); }
+  40%  { transform: scale(3.5001); filter: blur(2.56px) brightness(0.920); }
+  45%  { transform: scale(3.2654); filter: blur(2.09px) brightness(0.940); }
+  50%  { transform: scale(2.9751); filter: blur(1.60px) brightness(0.958); }
+  55%  { transform: scale(2.6196); filter: blur(1.12px) brightness(0.974); }
+  60%  { transform: scale(2.1997); filter: blur(0.68px) brightness(0.988); }
+  65%  { transform: scale(1.7689); filter: blur(0.33px) brightness(0.997); }
+  70%  { transform: scale(1.4432); filter: blur(0.09px) brightness(1.000); }
+  75%  { transform: scale(1.2494); filter: blur(0.00px) brightness(1.000); }
+  80%  { transform: scale(1.1379); filter: blur(0.00px) brightness(1.000); }
+  85%  { transform: scale(1.0719); filter: blur(0.00px) brightness(1.000); }
+  90%  { transform: scale(1.0325); filter: blur(0.00px) brightness(1.000); }
+  95%  { transform: scale(1.0103); filter: blur(0.00px) brightness(1.000); }
+  100% { transform: scale(1.0000); filter: blur(0.00px) brightness(1.000); }
+}
+
+@keyframes laptopPushIn {
+  0%   { transform: scale(0.2392); opacity: 0.000; filter: blur(3.50px) brightness(0.880); }
+  5%   { transform: scale(0.2417); opacity: 0.000; filter: blur(3.50px) brightness(0.880); }
+  10%  { transform: scale(0.2470); opacity: 0.000; filter: blur(3.50px) brightness(0.880); }
+  15%  { transform: scale(0.2564); opacity: 0.000; filter: blur(3.50px) brightness(0.880); }
+  20%  { transform: scale(0.2722); opacity: 0.000; filter: blur(3.50px) brightness(0.880); }
+  25%  { transform: scale(0.2989); opacity: 0.000; filter: blur(3.50px) brightness(0.880); }
+  30%  { transform: scale(0.3453); opacity: 0.000; filter: blur(3.50px) brightness(0.880); }
+  35%  { transform: scale(0.4232); opacity: 0.010; filter: blur(3.50px) brightness(0.880); }
+  40%  { transform: scale(0.5262); opacity: 0.069; filter: blur(3.50px) brightness(0.880); }
+  45%  { transform: scale(0.6267); opacity: 0.168; filter: blur(3.50px) brightness(0.881); }
+  50%  { transform: scale(0.7117); opacity: 0.295; filter: blur(3.39px) brightness(0.889); }
+  55%  { transform: scale(0.7812); opacity: 0.440; filter: blur(3.09px) brightness(0.902); }
+  60%  { transform: scale(0.8374); opacity: 0.590; filter: blur(2.66px) brightness(0.918); }
+  65%  { transform: scale(0.8824); opacity: 0.732; filter: blur(2.14px) brightness(0.936); }
+  70%  { transform: scale(0.9182); opacity: 0.855; filter: blur(1.58px) brightness(0.955); }
+  75%  { transform: scale(0.9461); opacity: 0.947; filter: blur(1.04px) brightness(0.972); }
+  80%  { transform: scale(0.9672); opacity: 0.995; filter: blur(0.57px) brightness(0.987); }
+  85%  { transform: scale(0.9824); opacity: 1.000; filter: blur(0.21px) brightness(0.996); }
+  90%  { transform: scale(0.9925); opacity: 1.000; filter: blur(0.02px) brightness(1.000); }
+  95%  { transform: scale(0.9982); opacity: 1.000; filter: blur(0.00px) brightness(1.000); }
+  100% { transform: scale(1.0000); opacity: 1.000; filter: blur(0.00px) brightness(1.000); }
+}
+
+@keyframes laptopPullOut {
+  0%   { transform: scale(1.0000); opacity: 1.000; filter: blur(0.00px) brightness(1.000); }
+  5%   { transform: scale(0.9982); opacity: 1.000; filter: blur(0.00px) brightness(1.000); }
+  10%  { transform: scale(0.9925); opacity: 1.000; filter: blur(0.02px) brightness(1.000); }
+  15%  { transform: scale(0.9824); opacity: 1.000; filter: blur(0.21px) brightness(0.996); }
+  20%  { transform: scale(0.9672); opacity: 0.995; filter: blur(0.57px) brightness(0.987); }
+  25%  { transform: scale(0.9461); opacity: 0.947; filter: blur(1.04px) brightness(0.972); }
+  30%  { transform: scale(0.9182); opacity: 0.855; filter: blur(1.58px) brightness(0.955); }
+  35%  { transform: scale(0.8824); opacity: 0.732; filter: blur(2.14px) brightness(0.936); }
+  40%  { transform: scale(0.8374); opacity: 0.590; filter: blur(2.66px) brightness(0.918); }
+  45%  { transform: scale(0.7812); opacity: 0.440; filter: blur(3.09px) brightness(0.902); }
+  50%  { transform: scale(0.7117); opacity: 0.295; filter: blur(3.39px) brightness(0.889); }
+  55%  { transform: scale(0.6267); opacity: 0.168; filter: blur(3.50px) brightness(0.881); }
+  60%  { transform: scale(0.5262); opacity: 0.069; filter: blur(3.50px) brightness(0.880); }
+  65%  { transform: scale(0.4232); opacity: 0.010; filter: blur(3.50px) brightness(0.880); }
+  70%  { transform: scale(0.3453); opacity: 0.000; filter: blur(3.50px) brightness(0.880); }
+  75%  { transform: scale(0.2989); opacity: 0.000; filter: blur(3.50px) brightness(0.880); }
+  80%  { transform: scale(0.2722); opacity: 0.000; filter: blur(3.50px) brightness(0.880); }
+  85%  { transform: scale(0.2564); opacity: 0.000; filter: blur(3.50px) brightness(0.880); }
+  90%  { transform: scale(0.2470); opacity: 0.000; filter: blur(3.50px) brightness(0.880); }
+  95%  { transform: scale(0.2417); opacity: 0.000; filter: blur(3.50px) brightness(0.880); }
+  100% { transform: scale(0.2392); opacity: 0.000; filter: blur(3.50px) brightness(0.880); }
+}
+
+@keyframes portalVignette {
+  0% {
+    opacity: 0;
+  }
+  42% {
+    opacity: 0.85;
+  }
+  72% {
+    opacity: 0.55;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes playFadeOut {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes playFadeIn {
+  0%,
+  72% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0.88;
+  }
+}
+
+@keyframes menuFadeOut {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Soft editorial focus-materialize reveal for laptop screen typography */
+@keyframes textRiseIn {
+  0% {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+    filter: blur(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes playPulse {
+  0%,
+  100% {
+    opacity: 0.84;
+    text-shadow: 0 0 0 rgba(178, 168, 169, 0);
+  }
+  50% {
+    opacity: 1;
+    text-shadow: 0 0 16px rgba(176, 56, 64, 0.48);
+  }
+}
+
+@keyframes panelFadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

@@ -1,0 +1,81 @@
+.viewport {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  background-color: var(--color-bg-void);
+}
+
+.viewport::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 78% 74% at 50% 48%,
+    rgba(10, 8, 9, 0) 42%,
+    rgba(8, 5, 6, 0.32) 78%,
+    rgba(5, 3, 4, 0.62) 100%
+  );
+}
+
+.stage {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--stage-width);
+  height: var(--stage-height);
+  transform-origin: center center;
+  overflow: visible;
+  background-color: var(--color-bg-void);
+}
+
+.stageMobile {
+  left: 0;
+  top: 0;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: none;
+  overflow: hidden;
+}
+
+.portalVignette {
+  position: absolute;
+  left: -1500px;
+  right: -1500px;
+  top: -800px;
+  bottom: -800px;
+  z-index: var(--z-controls);
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 52% 46% at 50% 42%,
+    rgba(140, 38, 46, 0.08) 0%,
+    rgba(10, 8, 9, 0.14) 45%,
+    rgba(6, 4, 5, 0.78) 100%
+  );
+  animation: portalVignette var(--duration-camera) ease-in-out forwards;
+}
+
+@keyframes portalVignette {
+  0% {
+    opacity: 0;
+  }
+  42% {
+    opacity: 0.85;
+  }
+  72% {
+    opacity: 0.55;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@media (max-width: 860px) {
+  .portalVignette {
+    inset: 0;
+  }
+}

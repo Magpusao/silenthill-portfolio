@@ -1,0 +1,89 @@
+.dock {
+  position: fixed;
+  left: 20px;
+  bottom: 20px;
+  z-index: 50;
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
+  background-color: var(--color-screen-surface);
+  border: 1px solid var(--color-border-subtle);
+  backdrop-filter: blur(6px);
+  color: var(--color-text-primary);
+  font-family: var(--font-display);
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  transition:
+    border-color var(--duration-fast) ease,
+    color var(--duration-fast) ease,
+    background-color var(--duration-fast) ease;
+}
+
+.dock:hover,
+.dock:focus-within {
+  border-color: var(--color-border-strong);
+  color: var(--color-text-bright);
+}
+
+.switchButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 2px 0;
+  line-height: 1;
+  color: var(--color-text-muted);
+  transition: color var(--duration-fast) ease;
+}
+
+.switchButton:hover,
+.active {
+  color: var(--color-text-primary);
+}
+
+.track {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: 24px;
+  height: 12px;
+  padding: 2px;
+  border: 1px solid var(--color-border-subtle);
+  background-color: rgba(0, 0, 0, 0.35);
+  transition: border-color var(--duration-fast) ease;
+}
+
+.active .track {
+  border-color: var(--color-accent-sakura);
+}
+
+.thumb {
+  display: block;
+  width: 6px;
+  height: 6px;
+  background-color: var(--color-text-muted);
+  transform: translateX(0);
+  transition:
+    transform 160ms steps(3, end),
+    background-color var(--duration-fast) ease;
+}
+
+.active .thumb {
+  background-color: var(--color-accent-sakura);
+  transform: translateX(12px);
+}
+
+.label {
+  white-space: nowrap;
+}
+
+@media (max-width: 860px) {
+  .dock {
+    left: calc(12px + env(safe-area-inset-left));
+    bottom: calc(10px + env(safe-area-inset-bottom));
+    padding: 7px 11px;
+    min-height: 34px;
+    font-size: 12px;
+    backdrop-filter: none;
+    background-color: rgba(13, 10, 11, 0.92);
+  }
+}
