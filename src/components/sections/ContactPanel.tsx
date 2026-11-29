@@ -1,19 +1,12 @@
 import { PORTFOLIO_DATA } from '@/data/portfolioData';
 import styles from './SectionPanels.module.css';
 
-interface ContactPanelProps {
-  onBack: () => void;
-}
-
-export function ContactPanel({ onBack }: ContactPanelProps) {
+export function ContactPanel() {
   const { contact } = PORTFOLIO_DATA;
 
   return (
     <article className={styles.panel}>
       <header className={styles.panelHeader}>
-        <button type="button" className={styles.backButton} onClick={onBack} data-sfx="back">
-          ← Menu
-        </button>
         <h2 className={styles.panelTitle}>{contact.heading}</h2>
       </header>
 

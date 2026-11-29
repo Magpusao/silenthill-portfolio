@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import bgLaptop from '@/assets/images/bg-laptop.png';
+import bgLaptop from '@/assets/images/bg-laptop.webp';
 import { BackgroundMusic } from '@/components/audio/BackgroundMusic';
 import { SfxToggle } from '@/components/audio/SfxToggle';
 import { ViewportStage } from '@/components/layout/ViewportStage';

@@ -1,4 +1,4 @@
-import bgLaptop from '@/assets/images/bg-laptop.png';
+import bgLaptop from '@/assets/images/bg-laptop.webp';
 import { NAV_ITEMS } from '@/data/portfolioData';
 import { MenuHome } from '@/components/sections/MenuHome';
 import { AboutPanel } from '@/components/sections/AboutPanel';
@@ -52,29 +52,34 @@ export function LaptopScene({
 
         {activeSection !== 'home' && (
           <div className={styles.screenViewport}>
-            <nav className={styles.sectionTabs} aria-label="Portfolio sections">
-              {NAV_ITEMS.map((item) => (
-                <button
-                  key={item.id}
-                  type="button"
-                  className={`${styles.sectionTab} ${activeSection === item.id ? styles.sectionTabActive : ''}`}
-                  onClick={() => onSelectSection(item.id)}
-                  data-sfx="tab"
-                >
-                  {item.label}
-                </button>
-              ))}
-            </nav>
+            <div className={styles.screenTopBar}>
+              <button
+                type="button"
+                className={styles.navActionButton}
+                onClick={() => onSelectSection('home')}
+                data-sfx="back"
+              >
+                ← Menu
+              </button>
 
-            {activeSection === 'about' && (
-              <AboutPanel onBack={() => onSelectSection('home')} />
-            )}
-            {activeSection === 'projects' && (
-              <ProjectsPanel onBack={() => onSelectSection('home')} />
-            )}
-            {activeSection === 'contact' && (
-              <ContactPanel onBack={() => onSelectSection('home')} />
-            )}
+              <nav className={styles.sectionTabs} aria-label="Portfolio sections">
+                {NAV_ITEMS.map((item) => (
+                  <button
+                    key={item.id}
+                    type="button"
+                    className={`${styles.sectionTab} ${activeSection === item.id ? styles.sectionTabActive : ''}`}
+                    onClick={() => onSelectSection(item.id)}
+                    data-sfx="tab"
+                  >
+                    {item.label}
+                  </button>
+                ))}
+              </nav>
+            </div>
+
+            {activeSection === 'about' && <AboutPanel />}
+            {activeSection === 'projects' && <ProjectsPanel />}
+            {activeSection === 'contact' && <ContactPanel />}
           </div>
         )}
       </div>

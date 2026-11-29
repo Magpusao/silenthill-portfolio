@@ -5,11 +5,7 @@ import { PixelCreatureStage } from './PixelCreatureStage';
 import { StickerStage } from './StickerStage';
 import styles from './SectionPanels.module.css';
 
-interface ProjectsPanelProps {
-  onBack: () => void;
-}
-
-export function ProjectsPanel({ onBack }: ProjectsPanelProps) {
+export function ProjectsPanel() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [expanded, setExpanded] = useState(false);
   const activeProject = PORTFOLIO_DATA.projects[activeIndex];
@@ -21,9 +17,6 @@ export function ProjectsPanel({ onBack }: ProjectsPanelProps) {
   return (
     <article className={styles.panel}>
       <header className={styles.panelHeader}>
-        <button type="button" className={styles.backButton} onClick={onBack} data-sfx="back">
-          ← Menu
-        </button>
         <h2 className={styles.panelTitle}>Projects</h2>
         <span className={styles.projectCounter}>
           {String(activeIndex + 1).padStart(2, '0')} / {String(PORTFOLIO_DATA.projects.length).padStart(2, '0')}

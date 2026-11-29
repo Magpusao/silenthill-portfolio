@@ -3,11 +3,7 @@ import aboutPortrait from '@/assets/images/about-portrait.jpg';
 import { PORTFOLIO_DATA } from '@/data/portfolioData';
 import styles from './SectionPanels.module.css';
 
-interface AboutPanelProps {
-  onBack: () => void;
-}
-
-export function AboutPanel({ onBack }: AboutPanelProps) {
+export function AboutPanel() {
   const { about, ownerName, role } = PORTFOLIO_DATA;
   const [photoOpen, setPhotoOpen] = useState(false);
 
@@ -23,9 +19,6 @@ export function AboutPanel({ onBack }: AboutPanelProps) {
   return (
     <article className={styles.panel}>
       <header className={styles.panelHeader}>
-        <button type="button" className={styles.backButton} onClick={onBack} data-sfx="back">
-          ← Menu
-        </button>
         <h2 className={styles.panelTitle}>{about.heading}</h2>
       </header>
 

@@ -1,8 +1,8 @@
-import imgVariableFont from '@/assets/images/projects/variable-font.png';
-import imgMinimalism from '@/assets/images/projects/minimalism.png';
-import img3dWeb from '@/assets/images/projects/3d-web.png';
-import imgHandDrawn from '@/assets/images/projects/hand-drawn.png';
-import imgBrutalism from '@/assets/images/projects/brutalism.png';
+import imgVariableFont from '@/assets/images/projects/variable-font.webp';
+import imgMinimalism from '@/assets/images/projects/minimalism.webp';
+import img3dWeb from '@/assets/images/projects/3d-web.webp';
+import imgHandDrawn from '@/assets/images/projects/hand-drawn.webp';
+import imgBrutalism from '@/assets/images/projects/brutalism.webp';
 import type { MenuItem, NavItem, PortfolioData } from '@/types/portfolio';
 
 export const MENU_ITEMS: readonly MenuItem[] = [

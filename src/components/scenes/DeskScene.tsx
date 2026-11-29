@@ -1,4 +1,4 @@
-import bgDesk from '@/assets/images/bg-desk.png';
+import bgDesk from '@/assets/images/bg-desk.webp';
 import { DeskAtmosphere } from '@/components/scenes/DeskAtmosphere';
 import type { TransitionPhase } from '@/types/portfolio';
 import styles from './DeskScene.module.css';
