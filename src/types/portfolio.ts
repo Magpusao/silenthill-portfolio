@@ -40,7 +40,9 @@ export interface ProjectItem {
   creatureId?: PixelCreatureId;
   stickerPackId?: StickerPackId;
   image?: string;
+  mobileImage?: string;
   isFullPage?: boolean;
+  isMobileFullPage?: boolean;
   url?: string;
 }
 

@@ -488,6 +488,20 @@
   transform: translateY(calc(-100% + 215px));
 }
 
+.designFrameMobile {
+  background: radial-gradient(
+    ellipse at 50% 25%,
+    rgba(140, 38, 46, 0.14) 0%,
+    #090708 75%
+  );
+}
+
+.designImageMobile {
+  width: min(210px, 100%);
+  margin: 0 auto;
+  box-shadow: 0 0 24px rgba(0, 0, 0, 0.65);
+}
+
 .designHint {
   position: absolute;
   right: 10px;
@@ -540,8 +554,16 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 12px;
   padding: 12px 18px;
   border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.lightboxActions {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
 }
 
 .lightboxTitle {
@@ -561,10 +583,27 @@
   background: #080607;
 }
 
+.lightboxScrollMobile {
+  padding: 18px 16px;
+  background: radial-gradient(
+    ellipse at 50% 0%,
+    rgba(140, 38, 46, 0.12) 0%,
+    #080607 65%
+  );
+}
+
 .lightboxImage {
   width: 100%;
   height: auto;
   display: block;
+}
+
+.lightboxImageMobile {
+  width: min(390px, 100%);
+  margin: 0 auto;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 10px;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.7);
 }
 
 .stageBody {
@@ -609,8 +648,44 @@
 .projectMeta {
   display: flex;
   justify-content: space-between;
-  align-items: baseline;
+  align-items: center;
+  flex-wrap: wrap;
   gap: 8px;
+}
+
+.projectMetaRight {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.deviceToggle {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: 4px;
+  background-color: rgba(10, 8, 9, 0.78);
+}
+
+.deviceToggleBtn {
+  padding: 3px 9px;
+  font-size: 12px;
+  line-height: 1.2;
+  color: var(--color-text-muted);
+  border-radius: 3px;
+  transition:
+    color var(--duration-fast) ease,
+    background-color var(--duration-fast) ease;
+}
+
+.deviceToggleBtn:hover {
+  color: var(--color-text-bright);
+}
+
+.deviceToggleBtnActive {
+  color: var(--color-text-bright);
+  background-color: rgba(140, 38, 46, 0.42);
 }
 
 .projectTitle {
@@ -949,8 +1024,23 @@
     height: 200px;
   }
 
+  .designFrameMobile {
+    height: 300px;
+    background: #090708;
+  }
+
+  .designImageMobile {
+    width: 100%;
+    margin: 0;
+    box-shadow: none;
+  }
+
   .designFrameScrollable:hover .designImage {
     transform: translateY(calc(-100% + 200px));
+  }
+
+  .designFrameMobile.designFrameScrollable:hover .designImage {
+    transform: translateY(calc(-100% + 300px));
   }
 
   .projectTitle {
@@ -988,6 +1078,23 @@
   .lightboxHeader {
     padding: 10px 14px;
     gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .lightboxActions {
+    gap: 8px;
+  }
+
+  .lightboxScrollMobile {
+    padding: 0;
+    background: #080607;
+  }
+
+  .lightboxImageMobile {
+    width: 100%;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
   }
 
   .lightboxTitle {

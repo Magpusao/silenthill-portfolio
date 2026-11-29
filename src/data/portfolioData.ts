@@ -1,8 +1,13 @@
 import imgVariableFont from '@/assets/images/projects/variable-font.webp';
+import imgVariableFontMobile from '@/assets/images/projects/variable-font-mobile.webp';
 import imgMinimalism from '@/assets/images/projects/minimalism.webp';
+import imgMinimalismMobile from '@/assets/images/projects/minimalism-mobile.webp';
 import img3dWeb from '@/assets/images/projects/3d-web.webp';
+import img3dWebMobile from '@/assets/images/projects/3d-web-mobile.webp';
 import imgHandDrawn from '@/assets/images/projects/hand-drawn.webp';
+import imgHandDrawnMobile from '@/assets/images/projects/hand-drawn-mobile.webp';
 import imgBrutalism from '@/assets/images/projects/brutalism.webp';
+import imgBrutalismMobile from '@/assets/images/projects/brutalism-mobile.webp';
 import type { MenuItem, NavItem, PortfolioData } from '@/types/portfolio';
 
 export const MENU_ITEMS: readonly MenuItem[] = [
@@ -69,7 +74,9 @@ export const PORTFOLIO_DATA: PortfolioData = {
       stack: ['Figma', 'Variable Type', 'UI/UX Design', 'E-Commerce'],
       theme: 'variable-font',
       image: imgVariableFont,
+      mobileImage: imgVariableFontMobile,
       isFullPage: true,
+      isMobileFullPage: true,
     },
     {
       id: 'minimalism',
@@ -81,7 +88,9 @@ export const PORTFOLIO_DATA: PortfolioData = {
       stack: ['Figma', 'Design Systems', 'Minimalist UI', 'Responsive Web'],
       theme: 'minimalism',
       image: imgMinimalism,
+      mobileImage: imgMinimalismMobile,
       isFullPage: true,
+      isMobileFullPage: true,
     },
     {
       id: '3d-design-web',
@@ -93,7 +102,9 @@ export const PORTFOLIO_DATA: PortfolioData = {
       stack: ['Figma', '3D Web', 'Landing Page', 'UI/UX Design'],
       theme: '3d-web',
       image: img3dWeb,
+      mobileImage: img3dWebMobile,
       isFullPage: false,
+      isMobileFullPage: true,
     },
     {
       id: 'hand-drawn-illustration',
@@ -105,7 +116,9 @@ export const PORTFOLIO_DATA: PortfolioData = {
       stack: ['Procreate', 'Digital Illustration', 'Figma', 'UI/UX Design'],
       theme: 'illustration',
       image: imgHandDrawn,
+      mobileImage: imgHandDrawnMobile,
       isFullPage: true,
+      isMobileFullPage: true,
     },
     {
       id: 'brutalism',
@@ -113,11 +126,13 @@ export const PORTFOLIO_DATA: PortfolioData = {
       year: '2025',
       role: 'Brutalism UI/UX Design',
       summary:
-        'A raw neo-brutalist museum booking experience ("New Museum — Book Your Visit") featuring bold black borders, high-contrast yellow/blue blocks, and ticket-style registration UI.',
+        'A raw neo-brutalist museum booking experience ("Raw Museum — Book Your Museum Visit") featuring bold black borders, high-contrast yellow/blue blocks, and ticket-style registration UI.',
       stack: ['Figma', 'Brutalist UI', 'User Flows', 'Web Design'],
       theme: 'brutalism',
       image: imgBrutalism,
+      mobileImage: imgBrutalismMobile,
       isFullPage: true,
+      isMobileFullPage: true,
     },
     {
       id: 'pixel-character',
